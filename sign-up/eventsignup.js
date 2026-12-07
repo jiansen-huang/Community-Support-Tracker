@@ -1,0 +1,186 @@
+/*
+	Event Sign-Up Form Validation
+	December 07, 2026
+	Ray Hong
+ */
+
+/**
+ * Handles the submit event of the event sign-up form.
+ *
+ * @param {Event} e - A reference to the submit event
+ * @return {boolean} True if no validation errors; False if the form has validation errors
+ */
+const validate = (e) => {
+	//	Prevents the form from navigating away on submit
+	e.preventDefault();
+
+	//	Hides all error elements on the page
+	hideAllErrors();
+
+	//	Determine if the form has errors
+	if (formHasErrors()) {
+		return false;
+	}
+
+	//	Store validated form values in a temporary data object
+    signupData = {
+        event: document.getElementById("event").value.trim(),
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        role: document.getElementById("role").value.trim()
+    };
+
+	resetFields();
+
+	return true;
+};
+
+/**
+ * Does all the error checking for the event sign-up form.
+ *
+ * @return {boolean} True if an error was found; False if no errors were found
+ */
+const formHasErrors = () => {
+	let errorFlag = false;
+
+	//	Displays an error message and focuses the first invalid field
+	const showError = (errorId, fieldElement = null, message = "", shouldSelect = false) => {
+		const errorElement = document.getElementById(errorId);
+		if (errorElement) {
+			if (message) {
+				errorElement.textContent = message;
+			}
+			errorElement.classList.add("error-visible");
+		}
+
+		//	Determine if this is the first error
+		if (!errorFlag && fieldElement) {
+			fieldElement.focus();
+			if (shouldSelect && fieldElement.select) {
+				fieldElement.select();
+			}
+		}
+
+		//	Raise the error flag indicating an error
+		errorFlag = true;
+	};
+
+	const requiredTextFields = [
+		{ id: "event", message: "Please enter an event name." },
+		{ id: "name", message: "Please enter your name." },
+		{ id: "email", message: "Please enter your email address." }
+	];
+
+	//	Loop through the required text fields and check that the user entered a value
+	for (const field of requiredTextFields) {
+		const textField = document.getElementById(field.id);
+
+		if (!formFieldHasInput(textField)) {
+			showError(field.id + "Error", textField, field.message);
+		}
+	}
+
+	//	Validate the email format
+	const emailField = document.getElementById("email");
+	if (formFieldHasInput(emailField) && !isValidEmail(emailField)) {
+		showError("emailError", emailField, "Please enter a valid email address.", true);
+	}
+
+	//	Validate the role dropdown selection
+	const roleSelect = document.getElementById("role");
+	if (!isSelected(roleSelect)) {
+		showError("roleError", roleSelect, "Please select a role.");
+	}
+
+	return errorFlag;
+};
+
+/**
+ * Determines if a text field element has input.
+ *
+ * @param {HTMLElement} fieldElement - A text field input element object
+ * @return {boolean} True if the field contains input; False if nothing entered
+ */
+const formFieldHasInput = (fieldElement) => {
+	if (!fieldElement || fieldElement.value == null || fieldElement.value.trim() === "") {
+		return false;
+	}
+
+	return true;
+};
+
+/**
+ * Validates an email input element using a regular expression.
+ *
+ * @param {HTMLInputElement} emailElement - An email input element object
+ * @return {boolean} True if the email format is valid; False otherwise
+ */
+const isValidEmail = (emailElement) => {
+	return isValidRegex(emailElement, /^[^\s@]+@[^\s@]+\.[^\s@]+$/);
+};
+
+/**
+ * Validates an input element's value against a regular expression pattern.
+ *
+ * @param {HTMLInputElement} inputElement - The input element to validate
+ * @param {RegExp} pattern - The regular expression pattern to test
+ * @return {boolean} True if the value matches the pattern; False otherwise
+ */
+const isValidRegex = (inputElement, pattern) => {
+	const regex = new RegExp(pattern);
+	return regex.test(inputElement.value.trim());
+};
+
+/**
+ * Determines if a dropdown select element has a non-default option selected.
+ *
+ * @param {HTMLSelectElement} selectElement - A select element object
+ * @return {boolean} True if an option is selected; False if left at default
+ */
+const isSelected = (selectElement) => {
+	return formFieldHasInput(selectElement);
+};
+
+/**
+ * Resets (hides) all of the error messages on the page.
+ */
+const hideAllErrors = () => {
+	const errorFields = document.getElementsByClassName("error-message");
+
+	for (const field of errorFields) {
+		field.classList.remove("error-visible");
+	}
+};
+
+/**
+ * Resets the form inputs and hides error messages.
+ */
+const resetFields = () => {
+	const form = document.getElementById("event-signup-form");
+	if (form) {
+		form.reset();
+	}
+
+	hideAllErrors();
+
+	const firstField = document.getElementById("event");
+	if (firstField) {
+		firstField.focus();
+	}
+};
+
+// Add the event listener for the document load
+document.addEventListener("DOMContentLoaded", () => {
+	hideAllErrors();
+
+	const form = document.getElementById("event-signup-form");
+	if (form) {
+		form.reset();
+		form.addEventListener("submit", validate);
+	}
+
+	const clearBtn = document.getElementById("clearbutton");
+	if (clearBtn) {
+		clearBtn.addEventListener("click", resetFields);
+	}
+});
