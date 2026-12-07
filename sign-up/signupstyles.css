@@ -235,3 +235,9 @@ label {
 #signup-button {
   margin-top: var(--space-3);
 }
+
+nav li:first-child a {
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  font-weight: 700;
+}
