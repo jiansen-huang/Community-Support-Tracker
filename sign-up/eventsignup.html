@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Support Tracker</title>
+    <link rel="stylesheet" href="signupstyles.css">
+    <script src="eventsignup.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Community Support Tracker</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="eventsignup.html">Event Sign-Up</a></li>
+            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="volunteer.html">Volunteer</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Event Sign-Up</h2>
+        <form action="#" method="POST" id="event-signup-form">
+            <!-- Page-specific form fields go here -->
+             <label for="event">Event Name:</label>
+             <input type="text" name="event" placeholder="Event Name" required>
+             <span id="eventError" class="error-message" aria-live="polite">111</span>
+             <label for="name">Your Name:</label>
+             <input type="text" name="name" placeholder="Your Name" required>
+             <span id="nameError" class="error-message" aria-live="polite"></span>
+             <label for="email">Your Email:</label>
+             <input type="email" name="email" placeholder="Your Email" required>
+             <span id="emailError" class="error-message" aria-live="polite"></span>
+             <label for="role">Role:</label>
+             <select name="role" required>
+                 <option value="">Select Role</option>
+                 <option value="participant">Participant</option>
+                 <option value="volunteer">Volunteer</option>
+             </select>
+             <button type="submit" id="signup-button">Sign Up</button>
+             <button id="clearbutton" type="button" aria-label="Clear stored survey data from the table">Clear</button>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Yarrow-Mullein Bank. All rights reserved.</p>
+    </footer>
+</body>
+</html>
