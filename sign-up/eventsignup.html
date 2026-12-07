@@ -22,23 +22,27 @@
 
     <main>
         <h2>Event Sign-Up</h2>
-        <form action="#" method="POST" id="event-signup-form">
+        <form action="#" method="POST" id="event-signup-form" novalidate>
             <!-- Page-specific form fields go here -->
              <label for="event">Event Name:</label>
-             <input type="text" name="event" placeholder="Event Name" required>
+             <input type="text" id="event" name="event" placeholder="Event Name">
              <span id="eventError" class="error-message" aria-live="polite">111</span>
+
              <label for="name">Your Name:</label>
-             <input type="text" name="name" placeholder="Your Name" required>
+             <input type="text" id="name" name="name" placeholder="Your Name">
              <span id="nameError" class="error-message" aria-live="polite"></span>
+
              <label for="email">Your Email:</label>
-             <input type="email" name="email" placeholder="Your Email" required>
+             <input type="email" id="email" name="email" placeholder="Your Email">
              <span id="emailError" class="error-message" aria-live="polite"></span>
+
              <label for="role">Role:</label>
-             <select name="role" required>
+             <select id="role" name="role">
                  <option value="">Select Role</option>
                  <option value="participant">Participant</option>
                  <option value="volunteer">Volunteer</option>
              </select>
+            <span id="roleError" class="error-message" aria-live="polite"></span>
              <button type="submit" id="signup-button">Sign Up</button>
              <button id="clearbutton" type="button" aria-label="Clear stored survey data from the table">Clear</button>
         </form>
