@@ -20,9 +20,30 @@
     </nav>
 
     <main>
-        <h2>Form Title Template</h2>
-        <form action="#" method="POST">
-            <!-- Page-specific form fields go here -->
+        <h2>Add a New Donation</h2>
+        <form id="donation-form" method="POST" novalidate>
+
+            <div class="form-group">
+                <label for="charity-name">Charity Name</label>
+                <input type="text" id="charity-name" name="charityName">
+            </div>
+
+            <div class="form-group">
+                <label for="donation-amount">Donation Amount ($)</label>
+                <input type="number" id="donation-amount" name="donationAmount" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="donation-date">Date of Donation</label>
+                <input type="date" id="donation-date" name="donationDate">
+            </div>
+
+            <div class="form-group">
+                <label for="donor-comment">Donor Comment/Message</label>
+                <textarea name="donorComment" id="donor-comment" rows="4"></textarea>
+            </div>
+
+            <button type="submit">Submit Donation</button>
         </form>
     </main>
 
