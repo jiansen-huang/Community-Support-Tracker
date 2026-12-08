@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Community Support Tracker</title>
     <link rel="stylesheet" href="signupstyles.css">
-    <script src="eventsignup.js" defer></script>
+    <script src="bundle.js" defer></script>
 </head>
 <body>
     <header>
@@ -26,7 +26,7 @@
             <!-- Page-specific form fields go here -->
              <label for="event">Event Name:</label>
              <input type="text" id="event" name="event" placeholder="Event Name">
-             <span id="eventError" class="error-message" aria-live="polite">111</span>
+             <span id="eventError" class="error-message" aria-live="polite"></span>
 
              <label for="name">Your Name:</label>
              <input type="text" id="name" name="name" placeholder="Your Name">
@@ -43,6 +43,7 @@
                  <option value="volunteer">Volunteer</option>
              </select>
             <span id="roleError" class="error-message" aria-live="polite"></span>
+
              <button type="submit" id="signup-button">Sign Up</button>
              <button id="clearbutton" type="button" aria-label="Clear stored survey data from the table">Clear</button>
         </form>
