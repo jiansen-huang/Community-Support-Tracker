@@ -27,7 +27,7 @@ const validate = (e) => {
 
 	resetFields();
 
-	return Boolean(signupData);
+	return true;
 };
 
 /**

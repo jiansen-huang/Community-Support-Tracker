@@ -15,7 +15,7 @@
     <nav>
         <ul>
             <li><a href="eventsignup.html">Event Sign-Up</a></li>
-            <li><a href="tracker.html">Tracker</a></li>
+            <li><a href="../donation-tracker/index.html">Tracker</a></li>
             <li><a href="volunteer.html">Volunteer</a></li>
         </ul>
     </nav>
@@ -23,7 +23,7 @@
     <main>
         <h2>Event Sign-Up</h2>
         <form action="#" method="POST" id="event-signup-form" novalidate>
-            <!-- Page-specific form fields go here -->
+
              <label for="event">Event Name:</label>
              <input type="text" id="event" name="event" placeholder="Event Name">
              <span id="eventError" class="error-message" aria-live="polite"></span>
@@ -44,8 +44,8 @@
              </select>
             <span id="roleError" class="error-message" aria-live="polite"></span>
 
-             <button type="submit" id="signup-button">Sign Up</button>
-             <button id="clearbutton" type="button" aria-label="Clear stored survey data from the table">Clear</button>
+             <button type="submit" id="signup-button" aria-label="Submit event sign-up form">Sign Up</button>
+             <button id="clearbutton" type="button" aria-label="Clear form">Clear</button>
         </form>
     </main>
 
