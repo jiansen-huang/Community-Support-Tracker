@@ -1,3 +1,4 @@
-# Ignore Node.js modules and Jest coverage reports
+# Ignore Node.js modules, Jest coverage reports, and test results
 node_modules/
 coverage/
+test-results/
