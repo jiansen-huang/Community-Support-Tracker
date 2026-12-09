@@ -54,19 +54,15 @@ const formHasErrors = () => {
 	let errorFlag = false;
 
 	//	Displays an error message and focuses the first invalid field
-	const showError = (errorId, fieldElement = null, message = "", shouldSelect = false) => {
+	const showError = (errorId, fieldElement, message, shouldSelect = false) => {
 		const errorElement = document.getElementById(errorId);
-		if (errorElement) {
-			if (message) {
-				errorElement.textContent = message;
-			}
-			errorElement.classList.add("error-visible");
-		}
+		errorElement.textContent = message;
+		errorElement.classList.add("error-visible");
 
 		//	Determine if this is the first error
-		if (!errorFlag && fieldElement) {
+		if (!errorFlag) {
 			fieldElement.focus();
-			if (shouldSelect && fieldElement.select) {
+			if (shouldSelect) {
 				fieldElement.select();
 			}
 		}
@@ -166,17 +162,9 @@ const hideAllErrors = () => {
  * Resets the form inputs and hides error messages.
  */
 const resetFields = () => {
-	const form = document.getElementById("event-signup-form");
-	if (form) {
-		form.reset();
-	}
-
+	document.getElementById("event-signup-form").reset();
 	hideAllErrors();
-
-	const firstField = document.getElementById("event");
-	if (firstField) {
-		firstField.focus();
-	}
+	document.getElementById("event").focus();
 };
 
 /**
@@ -186,15 +174,10 @@ const init = () => {
 	hideAllErrors();
 
 	const form = document.getElementById("event-signup-form");
-	if (form) {
-		form.reset();
-		form.addEventListener("submit", validate);
-	}
+	form.reset();
+	form.addEventListener("submit", validate);
 
-	const clearBtn = document.getElementById("clearbutton");
-	if (clearBtn) {
-		clearBtn.addEventListener("click", resetFields);
-	}
+	document.getElementById("clearbutton").addEventListener("click", resetFields);
 };
 
 if (typeof window !== "undefined") {
