@@ -23,17 +23,26 @@ const validate = (e) => {
 		return false;
 	}
 
-	//	Store validated form values in a temporary data object
-    signupData = {
-        event: document.getElementById("event").value.trim(),
-        name: document.getElementById("name").value.trim(),
-        email: document.getElementById("email").value.trim(),
-        role: document.getElementById("role").value.trim()
-    };
+	//	Store validated form values in a local temporary data object
+	const signupData = createSignupData();
 
 	resetFields();
 
-	return true;
+	return Boolean(signupData);
+};
+
+/**
+ * Creates a temporary data object from the validated form inputs.
+ *
+ * @return {Object} An object containing the trimmed event, name, email, and role values
+ */
+const createSignupData = () => {
+	return {
+		event: document.getElementById("event").value.trim(),
+		name: document.getElementById("name").value.trim(),
+		email: document.getElementById("email").value.trim(),
+		role: document.getElementById("role").value.trim()
+	};
 };
 
 /**
@@ -170,8 +179,10 @@ const resetFields = () => {
 	}
 };
 
-// Add the event listener for the document load
-document.addEventListener("DOMContentLoaded", () => {
+/**
+ * Initializes the event sign-up form and attaches event listeners.
+ */
+const init = () => {
 	hideAllErrors();
 
 	const form = document.getElementById("event-signup-form");
@@ -184,6 +195,24 @@ document.addEventListener("DOMContentLoaded", () => {
 	if (clearBtn) {
 		clearBtn.addEventListener("click", resetFields);
 	}
-});
+};
+
+if (typeof window !== "undefined") {
+	window.onload = init;
+}
+
+// Allows the methods to be accessed by a node module
+module.exports = {
+	validate,
+	createSignupData,
+	formHasErrors,
+	formFieldHasInput,
+	isValidEmail,
+	isValidRegex,
+	isSelected,
+	hideAllErrors,
+	resetFields,
+	init
+};
 
 },{}]},{},[1]);
