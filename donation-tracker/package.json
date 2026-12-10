@@ -4,7 +4,8 @@
   "description": "COMP-2230 Group Project - A tool that helps Yarrow-Mullein Bank track and manage its community support initiatives for real local impact.",
   "main": "index.js",
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "build": "browserify script.js -o bundle.js"
   },
   "repository": {
     "type": "git",
@@ -19,6 +20,7 @@
   },
   "homepage": "https://github.com/jiansen-huang/Community-Support-Tracker#readme",
   "devDependencies": {
+    "browserify": "^17.0.1",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jest-junit": "^17.0.0"
