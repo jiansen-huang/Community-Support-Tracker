@@ -4,10 +4,6 @@
     Dec 10, 2026
 */
 
-const charityName = document.getElementById("charity-name").value
-const hoursVolunteered = document.getElementById("hours-volunteered").value
-const date= document.getElementById("date").value
-const volunteerExperienceRating = document.getElementById("volunteer-experience-rating").value
 
 function validateVolunteer(data) {
 
@@ -49,3 +45,38 @@ function createVolunteer(data) {
         volunteerExperienceRating: Number(data.volunteerExperienceRating)
     }
 }
+
+let volunteerHours = {}
+
+function handleSubmit(event) {
+    event.preventDefault()
+
+    const charityName = document.getElementById("charity-name").value
+    const hoursVolunteered = document.getElementById("hours-volunteered").value
+    const date= document.getElementById("date").value
+    const volunteerExperienceRating = document.getElementById("volunteer-experience-rating").value
+
+    const data = {
+        charityName: charityName,
+        hoursVolunteered: hoursVolunteered,
+        date: date,
+        volunteerExperienceRating: volunteerExperienceRating
+    }
+
+    const errors = validateVolunteer(data)
+
+    document.getElementById("charity-name-error").textContent = errors.charityName
+    document.getElementById("hours-volunteered-error").textContent = errors.hoursVolunteered
+    document.getElementById("date-error").textContent = errors.date
+    document.getElementById("volunteer-experience-rating-error").textContent = errors.volunteerExperienceRating
+
+    if (Object.keys(errors).length > 0) {
+        return
+    }
+
+    volunteerHours = createVolunteer(data)
+}
+
+const form = document.getElementById("volunteer-hours-form")
+
+form.addEventListener("submit", handleSubmit)
