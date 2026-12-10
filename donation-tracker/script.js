@@ -39,5 +39,25 @@ function showErrors(errors) {
 }
 
 function handleSubmit(event) {
+    event.preventDefault();
 
+    const formValues = {
+        charityName: document.getElementById("charity-name").value,
+        amount: document.getElementById("donation-amount").value,
+        date: document.getElementById("donation-date").value,
+        comment: document.getElementById("donor-comment").value,
+    };
+
+    console.log(formValues);
+}
+
+function initDonationForm() {
+    const form = document.getElementById("donation-form");
+    if (form) {
+        form.addEventListener("submit", handleSubmit);
+    }
+}
+
+if (typeof document != "undefined") {
+    initDonationForm();
 }
