@@ -22,8 +22,39 @@
 
     <main>
         <h2>Log Volunteer Hours</h2>
-        <form action="#" method="POST">
-            <!-- Page-specific form fields go here -->
+        <form id="volunteer-hours-form" action="#" method="POST">
+            <div class="form-field">
+                <label for="charity-name">Charity Name (required)</label>
+                <input type="text" name="charity-name" id="charity-name" required>
+                <span class="error-message" id="charity-name-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="hours-volunteered">Hours Volunteered (required)</label>
+                <input type="number" name="hours-volunteered" id="hours-volunteered" step="any" required>
+                <span class="error-message" id="hours-volunteered-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="date">Date (required)</label>
+                <input type="date" name="date" id="date" required>
+                <span class="error-message" id="date-error"></span>
+            </div>
+
+            <div class="form-field">
+                <label for="volunteer-experience-rating">Volunteer Experience Rating (required)</label>
+                <select name="volunteer-experience-rating" id="volunteer-experience-rating" required>
+                    <option value="">Select a rating</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+                <span class="error-message" id="volunteer-experience-rating-error"></span>
+            </div>
+
+            <button type="submit">Log Volunteer Hours</button>
         </form>
     </main>
 
