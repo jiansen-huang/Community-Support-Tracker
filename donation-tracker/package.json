@@ -1,0 +1,26 @@
+{
+  "name": "community-support-tracker",
+  "version": "1.0.0",
+  "description": "COMP-2230 Group Project - A tool that helps Yarrow-Mullein Bank track and manage its community support initiatives for real local impact.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiansen-huang/Community-Support-Tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/jiansen-huang/Community-Support-Tracker/issues"
+  },
+  "homepage": "https://github.com/jiansen-huang/Community-Support-Tracker#readme",
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-junit": "^17.0.0"
+  }
+}
