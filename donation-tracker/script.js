@@ -2,6 +2,12 @@
 // amount is a number, the other fields are strings
 const donations = [];
 
+const ERROR_IDS = {
+    charityName: "charity-name-error",
+    amount: "donation-amount-error",
+    date: "donation-date-error",
+};
+
 function validateDonation(data) {
     const errors = {};
 
@@ -35,7 +41,10 @@ function createDonation(formValues) {
 }
 
 function showErrors(errors) {
-
+    Object.keys(ERROR_IDS).forEach((field) => {
+        const span = document.getElementById(ERROR_IDS[field]);
+        span.textContent = errors[field] || "";
+    });
 }
 
 function handleSubmit(event) {
@@ -48,7 +57,15 @@ function handleSubmit(event) {
         comment: document.getElementById("donor-comment").value,
     };
 
-    console.log(formValues);
+    const errors = validateDonation(formValues);
+    showErrors(errors);
+
+    if (Object.keys(errors).length > 0) {
+        return;
+    }
+
+    donations.push(createDonation(formValues));
+    event.target.reset();
 }
 
 function initDonationForm() {
