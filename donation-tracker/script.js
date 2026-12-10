@@ -78,3 +78,14 @@ function initDonationForm() {
 if (typeof document != "undefined") {
     initDonationForm();
 }
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = {
+        donations,
+        validateDonation,
+        createDonation,
+        showErrors,
+        handleSubmit,
+        initDonationForm,
+    };
+}
