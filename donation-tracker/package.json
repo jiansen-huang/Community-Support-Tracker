@@ -6,13 +6,6 @@
   "scripts": {
     "test": "jest"
   },
-  "jest": {
-    "testEnvironment": "jsdom",
-    "reporters": [
-      "default",
-      ["jest-junit", {"outputDirectory": "test-results/jest", "outputName": "junit.xml"}]
-    ]
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/jiansen-huang/Community-Support-Tracker.git"
