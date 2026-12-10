@@ -8,7 +8,14 @@ const ERROR_IDS = {
     date: "donation-date-error",
 };
 
-function validateDonation(data) {
+function getToday() {
+    const now = new Date();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${now.getFullYear()}-${month}-${day}`;
+}
+
+function validateDonation(data, today = getToday()) {
     const errors = {};
 
     if (!data.charityName || data.charityName.trim() === "") {
@@ -26,6 +33,8 @@ function validateDonation(data) {
 
     if (!data.date || data.date.trim() === "") {
         errors.date = "Please choose the date of the donation.";
+    } else if (data.date > today) {
+        errors.date = "The donation date cannot be in the future.";
     }
 
     return errors;
