@@ -26,7 +26,12 @@ function validateDonation(data) {
 }
 
 function createDonation(formValues) {
-
+    return {
+        charityName : formValues.charityName.trim(),
+        amount: Number(formValues.amount),
+        date: formValues.date,
+        comment: (formValues.comment || "").trim(),
+    };
 }
 
 function showErrors(errors) {
