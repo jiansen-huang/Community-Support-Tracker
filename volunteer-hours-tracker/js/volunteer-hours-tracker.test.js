@@ -92,6 +92,23 @@ describe("validateVolunteer", () => {
 })
 
 // Unit tests for data processing
-decribe("createVolunteer", () => {
+describe("createVolunteer", () => {
+    test("Returns the correct volunteer data object", () => {
+        const data = {
+            charityName: "b",
+            hoursVolunteered: "4",
+            date: "2026-10-3",
+            volunteerExperienceRating: "4"
+        }
+    
 
+        const result = createVolunteer(data)
+
+        expect(result).toEqual({
+            charityName: "b",
+            hoursVolunteered: 4,
+            date: "2026-10-3",
+            volunteerExperienceRating: 4
+        })
+    })
 })
