@@ -1,10 +1,17 @@
 {
-  "name": "community-support-tracker",
+  "name": "donation-tracker",
   "version": "1.0.0",
   "description": "COMP-2230 Group Project - A tool that helps Yarrow-Mullein Bank track and manage its community support initiatives for real local impact.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "jest"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "reporter": [
+      "default",
+      ["jest-junit", {"outputDirectory": "test-results/jests", "outputName": "junit.xml"}]
+    ]
   },
   "repository": {
     "type": "git",
