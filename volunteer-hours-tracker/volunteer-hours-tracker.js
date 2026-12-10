@@ -4,6 +4,11 @@
     Dec 10, 2026
 */
 
+/**
+ * Validates the volunteer form data.
+ * @param {Object} data - The volunteer data.
+ * @returns {Object} An object with error messages.
+ */
 
 function validateVolunteer(data) {
 
@@ -37,6 +42,11 @@ function validateVolunteer(data) {
     return errors
 }
 
+/**
+ *  Creates a volunteer data object with the correct data types.
+ * @param {Object} data - The validated volunteer form data.
+ * @returns {Object} The processed volunteer data object.
+ */
 function createVolunteer(data) {
     return {
         charityName: data.charityName.trim(),
@@ -48,6 +58,10 @@ function createVolunteer(data) {
 
 let volunteerHours = {}
 
+/**
+ * Handles form submission, displays validation errors and store valid volunter hours data.
+ * @param {Event} event - The form submission event.
+ */
 function handleSubmit(event) {
     event.preventDefault()
 
