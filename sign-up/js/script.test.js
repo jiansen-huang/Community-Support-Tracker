@@ -9,6 +9,7 @@
 const {
     validate,
     createSignupData,
+    storeSignupData,
     formHasErrors,
     formFieldHasInput,
     isValidEmail,
@@ -173,10 +174,30 @@ describe("formHasErrors", () => {
 });
 
 /**
- * createSignupData() & validate(e)
+ * storeSignupData(signupData, signupRecords)
+ * --- 1. stores a sign-up object into the temporary array
+ */
+describe("storeSignupData", () => {
+    test("stores a sign-up object into the temporary array", () => {
+        const records = [];
+        const record = {
+            event: "Tech Thursday",
+            name: "Ray Hong",
+            email: "rayhong1113@rrc.ca",
+            role: "volunteer"
+        };
+
+        storeSignupData(record, records);
+
+        expect(records).toEqual([record]);
+    });
+});
+
+/**
+ * createSignupData() & validate(e, signupRecords)
  * --- 1. createSignupData builds a trimmed temporary data object from form inputs
  * --- 2. validate prevents default and returns false when form has validation errors
- * --- 3. validate prevents default, resets form, and returns true when all inputs are valid
+ * --- 3. validate stores record in temporary array, resets form, and returns true when inputs are valid
  */
 describe("createSignupData and validate", () => {
     test("createSignupData returns an object with trimmed form input values", () => {
@@ -210,20 +231,29 @@ describe("createSignupData and validate", () => {
         expect(result).toBe(false);
     });
 
-    test("validate resets form and returns true when all fields are valid", () => {
+    test("validate stores record in temporary array, resets form, and returns true when valid", () => {
         // Arrange
         document.getElementById("event").value = "Sprint to Innovation";
         document.getElementById("name").value = "Ray Hong";
         document.getElementById("email").value = "rayhong1113@rrc.ca";
         document.getElementById("role").value = "volunteer";
         const mockEvent = { preventDefault: jest.fn() };
+        const records = [];
 
         // Act
-        const result = validate(mockEvent);
+        const result = validate(mockEvent, records);
 
         // Assert
         expect(mockEvent.preventDefault).toHaveBeenCalled();
         expect(result).toBe(true);
+        expect(records).toEqual([
+            {
+                event: "Sprint to Innovation",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "volunteer"
+            }
+        ]);
         expect(document.getElementById("event").value).toBe("");
         expect(document.getElementById("role").value).toBe("");
     });
