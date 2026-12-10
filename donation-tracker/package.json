@@ -8,9 +8,9 @@
   },
   "jest": {
     "testEnvironment": "jsdom",
-    "reporter": [
+    "reporters": [
       "default",
-      ["jest-junit", {"outputDirectory": "test-results/jests", "outputName": "junit.xml"}]
+      ["jest-junit", {"outputDirectory": "test-results/jest", "outputName": "junit.xml"}]
     ]
   },
   "repository": {
