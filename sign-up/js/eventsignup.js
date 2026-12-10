@@ -8,9 +8,10 @@
  * Handles the submit event of the event sign-up form.
  *
  * @param {Event} e - A reference to the submit event
+ * @param {Array<Object>} signupRecords - The temporary storage array for validated records
  * @return {boolean} True if no validation errors; False if the form has validation errors
  */
-const validate = (e) => {
+const validate = (e, signupRecords = []) => {
 	//	Prevents the form from navigating away on submit
 	e.preventDefault();
 
@@ -22,8 +23,9 @@ const validate = (e) => {
 		return false;
 	}
 
-	//	Store validated form values in a local temporary data object
+	//	Create and store validated form values in temporary storage
 	const signupData = createSignupData();
+	storeSignupData(signupData, signupRecords);
 
 	resetFields();
 
@@ -42,6 +44,18 @@ const createSignupData = () => {
 		email: document.getElementById("email").value.trim(),
 		role: document.getElementById("role").value.trim()
 	};
+};
+
+/**
+ * Stores a validated sign-up data object into the temporary records array.
+ *
+ * @param {Object} signupData - The validated sign-up record object
+ * @param {Array<Object>} signupRecords - The temporary storage array
+ * @return {Array<Object>} The updated temporary storage array
+ */
+const storeSignupData = (signupData, signupRecords) => {
+	signupRecords.push(signupData);
+	return signupRecords;
 };
 
 /**
@@ -170,11 +184,12 @@ const resetFields = () => {
  * Initializes the event sign-up form and attaches event listeners.
  */
 const init = () => {
+	const signupRecords = [];
 	hideAllErrors();
 
 	const form = document.getElementById("event-signup-form");
 	form.reset();
-	form.addEventListener("submit", validate);
+	form.addEventListener("submit", (e) => validate(e, signupRecords));
 
 	document.getElementById("clearbutton").addEventListener("click", resetFields);
 };
@@ -187,6 +202,7 @@ if (typeof window !== "undefined") {
 module.exports = {
 	validate,
 	createSignupData,
+	storeSignupData,
 	formHasErrors,
 	formFieldHasInput,
 	isValidEmail,
