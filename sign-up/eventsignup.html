@@ -22,45 +22,61 @@
 
     <main>
         <h2>Event Sign-Up</h2>
-        <form action="#" method="POST" id="event-signup-form" novalidate>
+        <section class="form-section" aria-labelledby="form-heading">
+            <form action="#" method="POST" id="event-signup-form" novalidate>
+                <h3 id="form-heading">Event Register</h3>
 
-             <label for="event">Event Name:</label>
-             <input type="text" id="event" name="event" placeholder="Event Name">
-             <span id="eventError" class="error-message" aria-live="polite"></span>
+                <label for="event">Event Name:</label>
+                <input type="text" id="event" name="event" placeholder="Event Name">
+                <span id="eventError" class="error-message" aria-live="polite"></span>
 
-             <label for="name">Your Name:</label>
-             <input type="text" id="name" name="name" placeholder="Your Name">
-             <span id="nameError" class="error-message" aria-live="polite"></span>
+                <label for="name">Your Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Name">
+                <span id="nameError" class="error-message" aria-live="polite"></span>
 
-             <label for="email">Your Email:</label>
-             <input type="email" id="email" name="email" placeholder="Your Email">
-             <span id="emailError" class="error-message" aria-live="polite"></span>
+                <label for="email">Your Email:</label>
+                <input type="email" id="email" name="email" placeholder="Your Email">
+                <span id="emailError" class="error-message" aria-live="polite"></span>
 
-             <label for="role">Role:</label>
-             <select id="role" name="role">
-                 <option value="">Select Role</option>
-                 <option value="participant">Participant</option>
-                 <option value="volunteer">Volunteer</option>
-             </select>
-             <span id="roleError" class="error-message" aria-live="polite"></span>
+                <label for="role">Role:</label>
+                <select id="role" name="role">
+                    <option value="">Select Role</option>
+                    <option value="participant">Participant</option>
+                    <option value="volunteer">Volunteer</option>
+                </select>
+                <span id="roleError" class="error-message" aria-live="polite"></span>
 
-             <button type="submit" id="signup-button" aria-label="Submit event sign-up form">Sign Up</button>
-             <button id="clearbutton" type="button" aria-label="Clear form">Clear</button>
-        </form>
+                <button type="submit" id="signup-button" aria-label="Submit event sign-up form">Sign Up</button>
+                <button id="clearbutton" type="button" aria-label="Clear form">Clear</button>
+            </form>
+        </section>
 
-        <table aria-label="Event Sign-Up Table" id="signup-table">
-            <thead>
-                <tr>
-                    <th>Event Name</th>
-                    <th>Participant Name</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                </tr>
-            </thead>
-            <tbody id="signup-table-body">
-                <!-- Rows will be added dynamically -->
-            </tbody>
-        </table>
+        <section class="signups-section" aria-labelledby="signups-heading">
+            <h3 id="signups-heading">Sign-Up List</h3>
+            <table aria-label="Event Sign-Up Table" id="signup-table">
+                <thead>
+                    <tr>
+                        <th>Event Name</th>
+                        <th>Participant Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="signup-table-body">
+                    <!-- Rows will be added dynamically -->
+                </tbody>
+            </table>
+        </section>
+
+        <section class="summary-section" aria-labelledby="summary-heading">
+            <h3 id="summary-heading">Summary</h3>
+            <ul id="role-summary" aria-live="polite">
+                <li>Participants: <span id="participant-count">0</span></li>
+                <li>Volunteers: <span id="volunteer-count">0</span></li>
+                <li>Total Sign-Ups: <span id="total-signups">0</span></li>
+            </ul>
+        </section>
     </main>
 
     <footer>
