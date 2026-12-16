@@ -28,6 +28,7 @@ const validate = (e, signupRecords = []) => {
 	const signupData = createSignupData();
 	storeSignupData(signupData, signupRecords);
 
+	displayData();
 	resetFields();
 
 	return true;
@@ -182,6 +183,40 @@ const resetFields = () => {
 };
 
 /**
+ * Creates table elements using DOM methods and adds the validated
+ * sign-up data to the table.
+ */
+const displayData = () => {
+	const tbody = document.getElementById("signup-table-body");
+
+	const eventValue = document.getElementById("event").value.trim();
+	const nameValue = document.getElementById("name").value.trim();
+	const emailValue = document.getElementById("email").value.trim();
+
+	const roleSelect = document.getElementById("role");
+	const roleValue = roleSelect.options[roleSelect.selectedIndex].text;
+
+	const rowValues = [
+		eventValue,
+		nameValue,
+		emailValue,
+		roleValue
+	];
+
+	//	Build the row and its tds
+	const newTr = document.createElement("tr");
+
+	for (const value of rowValues) {
+		const newTd = document.createElement("td");
+		newTd.textContent = value;
+		newTr.appendChild(newTd);
+	}
+
+	//	Append the new tr to the tbody
+	tbody.appendChild(newTr);
+};
+
+/**
  * Initializes the event sign-up form and attaches event listeners.
  */
 const init = () => {
@@ -211,6 +246,7 @@ module.exports = {
 	isSelected,
 	hideAllErrors,
 	resetFields,
+	displayData,
 	init
 };
 
