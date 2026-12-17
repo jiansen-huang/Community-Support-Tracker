@@ -4,7 +4,6 @@
     Dec 10, 2026
 */
 
-const { jsx } = require("react/jsx-runtime")
 
 /**
  * Validates the volunteer form data.
@@ -101,7 +100,7 @@ const form = document.getElementById("volunteer-hours-form")
 
 if (form) {
     form.addEventListener("submit", handleSubmit)
-    loadVoluntterHoursRecords()
+    loadVolunteerHoursRecords()
     displayVolunteerRecords()
 }
 
@@ -113,7 +112,7 @@ function displayVolunteerRecords() {
 
     tableBody.innerHTML = ""
 
-    volunteerHours.forEach(volunteer => {
+    volunteerHours.forEach((volunteer, index) => {
         const row = document.createElement("tr")
 
         const values = [
@@ -133,6 +132,15 @@ function displayVolunteerRecords() {
         })
 
         const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button")
+        deleteButton.textContent = "Delete"
+        deleteButton.type = "button"
+
+        deleteButton.addEventListener("click", deleteVolunteerHourRecord(index))
+
+        actionCell.appendChild(deleteButton)
+
         row.appendChild(actionCell)
 
         tableBody.appendChild(row)
@@ -143,10 +151,18 @@ function saveVolunteerHoursRecords() {
     localStorage.setItem("volunteers", JSON.stringify(volunteerHours))
 }
 
-function loadVoluntterHoursRecords() {
+function loadVolunteerHoursRecords() {
     const savedRecords = localStorage.getItem("volunteers")
 
     if (savedRecords) {
         volunteerHours = JSON.parse(savedRecords)
     }
+}
+
+function deleteVolunteerHourRecord(index) {
+    volunteerHours.splice(index, 1)
+
+    saveVolunteerHoursRecords()
+
+    displayVolunteerRecords()
 }
