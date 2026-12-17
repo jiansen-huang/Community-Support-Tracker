@@ -91,9 +91,11 @@ function handleSubmit(event) {
 
     volunteerHours.push(createVolunteer(data));
 
-    saveVolunteerHoursRecords()
+    saveVolunteerHoursRecords();
 
     displayVolunteerRecords();
+
+    updateSummary();
 }
 
 const form = document.getElementById("volunteer-hours-form")
@@ -102,6 +104,7 @@ if (form) {
     form.addEventListener("submit", handleSubmit)
     loadVolunteerHoursRecords()
     displayVolunteerRecords()
+    updateSummary()
 }
 
 module.exports = {validateVolunteer, createVolunteer, handleSubmit}
@@ -165,6 +168,8 @@ function deleteVolunteerHourRecord(index) {
     saveVolunteerHoursRecords()
 
     displayVolunteerRecords()
+
+    updateSummary()
 }
 
 function calculateTotalVolunteerHours() {
@@ -177,3 +182,8 @@ function calculateTotalVolunteerHours() {
     return totalVolunteerHours
 }
 
+function updateSummary() {
+    const totalHours = calculateTotalVolunteerHours()
+
+    document.getElementById("total-volunteer-hours").textContent = totalHours
+}
