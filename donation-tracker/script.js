@@ -1,6 +1,7 @@
 // Donation shape: { charityName, amount, date, comment }
 // amount is a number, the other fields are strings
 const donations = [];
+const STORAGE_KEY = "donations";
 
 const ERROR_IDS = {
     charityName: "charity-name-error",
@@ -42,6 +43,7 @@ function validateDonation(data, today = getToday()) {
 
 function createDonation(formValues) {
     return {
+        id: `${Date.now()}-${Math.floor(Math.random() * 1000)}`,
         charityName : formValues.charityName.trim(),
         amount: Number(formValues.amount),
         date: formValues.date,
@@ -54,6 +56,46 @@ function showErrors(errors) {
         const span = document.getElementById(ERROR_IDS[field]);
         span.textContent = errors[field] || "";
     });
+}
+
+// Step 1: table
+function renderTable() {
+    const tbody = document.getElementById("donation-table-body");
+    const table = document.getElementById("donation-table");
+    const emptyMessage = document.getElementById("empty-message");
+    if (!tbody || !table || !emptyMessage) return;
+
+    tbody.innerHTML = "";
+
+    donations.forEach((donation) => {
+        const row = document.createElement("tr");
+
+        const values = [
+            donation.charityName,
+            `$${donation.amount.toFixed(2)} (CAD)`,
+            donation.date,
+            donation.comment,
+        ];
+        values.forEach((value) => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        const actionCell = document.createElement("td");
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "Delete";
+        deleteButton.dataset.id = donation.id;
+        actionCell.appendChild(deleteButton);
+        row.appendChild(actionCell);
+
+        tbody.appendChild(row);
+    });
+
+    const hasRows = donations.length > 0;
+    table.hidden = !hasRows;
+    emptyMessage.hidden = hasRows;
 }
 
 function handleSubmit(event) {
@@ -74,7 +116,24 @@ function handleSubmit(event) {
     }
 
     donations.push(createDonation(formValues));
+    saveDonations();
     event.target.reset();
+}
+
+function saveDonations() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(donations));
+}
+
+function loadDonations() {
+    donations.length = 0;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) donations.push(...parsed);
+    } catch (error) {
+        // corrupted data: start with an empty list
+    }
 }
 
 function initDonationForm() {
