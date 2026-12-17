@@ -103,3 +103,17 @@ describe("createDonation", () => {
         expect(result.comment).toBe("");
     });
 });
+
+describe("calculateTotal", () => {
+    test("returns 0 for an empty list", () => {
+        expect(calculateTotal([])).toBe(0);
+    });
+
+    test("adds up all donation amounts", () => {
+        expect(calculateTotal([{amount: 25}, {amount: 10.5}])).toBe(35.5);
+    });
+
+    test("avoids floating point errors", () => {
+        expect(calculateTotal([{amount: 0.1}, {amount: 0.2}])).toBe(0.3);
+    });
+})
