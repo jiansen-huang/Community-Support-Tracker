@@ -4,6 +4,8 @@
     Dec 10, 2026
 */
 
+const { jsx } = require("react/jsx-runtime")
+
 /**
  * Validates the volunteer form data.
  * @param {Object} data - The volunteer data.
@@ -90,6 +92,8 @@ function handleSubmit(event) {
 
     volunteerHours.push(createVolunteer(data));
 
+    saveVolunteerHoursRecords()
+
     displayVolunteerRecords();
 }
 
@@ -97,6 +101,8 @@ const form = document.getElementById("volunteer-hours-form")
 
 if (form) {
     form.addEventListener("submit", handleSubmit)
+    loadVoluntterHoursRecords()
+    displayVolunteerRecords()
 }
 
 module.exports = {validateVolunteer, createVolunteer, handleSubmit}
@@ -131,4 +137,16 @@ function displayVolunteerRecords() {
 
         tableBody.appendChild(row)
     })
+}
+
+function saveVolunteerHoursRecords() {
+    localStorage.setItem("volunteers", JSON.stringify(volunteerHours))
+}
+
+function loadVoluntterHoursRecords() {
+    const savedRecords = localStorage.getItem("volunteers")
+
+    if (savedRecords) {
+        volunteerHours = JSON.parse(savedRecords)
+    }
 }
