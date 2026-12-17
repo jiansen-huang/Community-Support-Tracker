@@ -211,4 +211,4 @@ if (form) {
     updateSummary()
 }
 
-module.exports = {validateVolunteer, createVolunteer, handleSubmit}
+module.exports = {validateVolunteer, createVolunteer, handleSubmit, calculateTotalVolunteerHours, deleteVolunteerHourRecord, loadVolunteerHoursRecords}
