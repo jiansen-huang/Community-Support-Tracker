@@ -95,7 +95,7 @@ describe("isValidEmail", () => {
 describe("isSelected", () => {
     test("returns true when a non-default role is selected", () => {
         const roleSelect = document.getElementById("role");
-        roleSelect.value = "volunteer";
+        roleSelect.value = "Volunteer";
 
         expect(isSelected(roleSelect)).toBe(true);
     });
@@ -121,7 +121,7 @@ describe("formHasErrors", () => {
         document.getElementById("event").value = "Tree Planting Day";
         document.getElementById("name").value = "Ray Hong";
         document.getElementById("email").value = "rayhong1113@rrc.ca";
-        document.getElementById("role").value = "participant";
+        document.getElementById("role").value = "Participant";
 
         // Act & Assert
         expect(formHasErrors()).toBe(false);
@@ -147,7 +147,7 @@ describe("formHasErrors", () => {
         document.getElementById("event").value = "Charity Run";
         document.getElementById("name").value = "Ray Hong";
         document.getElementById("email").value = "not-an-email";
-        document.getElementById("role").value = "volunteer";
+        document.getElementById("role").value = "Volunteer";
 
         // Act
         const hasErrors = formHasErrors();
@@ -184,7 +184,7 @@ describe("storeSignupData", () => {
             event: "Tech Thursday",
             name: "Ray Hong",
             email: "rayhong1113@rrc.ca",
-            role: "volunteer"
+            role: "Volunteer"
         };
 
         storeSignupData(record, records);
@@ -205,7 +205,7 @@ describe("createSignupData and validate", () => {
         document.getElementById("event").value = "  Tech Thursday  ";
         document.getElementById("name").value = "  Ray Hong  ";
         document.getElementById("email").value = "  rayhong1113@rrc.ca  ";
-        document.getElementById("role").value = "volunteer";
+        document.getElementById("role").value = "Volunteer";
 
         // Act
         const signupData = createSignupData();
@@ -215,7 +215,7 @@ describe("createSignupData and validate", () => {
             event: "Tech Thursday",
             name: "Ray Hong",
             email: "rayhong1113@rrc.ca",
-            role: "volunteer"
+            role: "Volunteer"
         });
     });
 
@@ -236,7 +236,7 @@ describe("createSignupData and validate", () => {
         document.getElementById("event").value = "Sprint to Innovation";
         document.getElementById("name").value = "Ray Hong";
         document.getElementById("email").value = "rayhong1113@rrc.ca";
-        document.getElementById("role").value = "volunteer";
+        document.getElementById("role").value = "Volunteer";
         const mockEvent = { preventDefault: jest.fn() };
         const records = [];
 
@@ -251,7 +251,7 @@ describe("createSignupData and validate", () => {
                 event: "Sprint to Innovation",
                 name: "Ray Hong",
                 email: "rayhong1113@rrc.ca",
-                role: "volunteer"
+                role: "Volunteer"
             }
         ]);
         expect(document.getElementById("event").value).toBe("");

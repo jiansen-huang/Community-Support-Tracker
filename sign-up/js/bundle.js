@@ -24,14 +24,34 @@ const validate = (e, signupRecords = []) => {
 		return false;
 	}
 
-	//	Create and store validated form values in temporary storage
+	//	Create and store validated form values in temporary storage and localStorage
 	const signupData = createSignupData();
 	storeSignupData(signupData, signupRecords);
+	saveSignupData(signupRecords);
 
-	displayData();
+	displayData(signupData);
 	resetFields();
 
 	return true;
+};
+
+/**
+ * Saves the sign-up records array to localStorage as JSON.
+ *
+ * @param {Array<Object>} signupRecords - The array of sign-up record objects to persist
+ */
+const saveSignupData = (signupRecords) => {
+	localStorage.setItem("eventSignups", JSON.stringify(signupRecords));
+};
+
+/**
+ * Loads saved sign-up records from localStorage.
+ *
+ * @return {Array<Object>} The parsed array of saved sign-up records, or an empty array
+ */
+const loadSignupData = () => {
+	const savedData = localStorage.getItem("eventSignups");
+	return savedData ? JSON.parse(savedData) : [];
 };
 
 /**
@@ -183,24 +203,19 @@ const resetFields = () => {
 };
 
 /**
- * Creates table elements using DOM methods and adds the validated
- * sign-up data to the table.
+ * Creates table elements using DOM methods and adds a validated
+ * sign-up record to the table.
+ *
+ * @param {Object} signupData - The sign-up record object to render
  */
-const displayData = () => {
+const displayData = (signupData) => {
 	const tbody = document.getElementById("signup-table-body");
 
-	const eventValue = document.getElementById("event").value.trim();
-	const nameValue = document.getElementById("name").value.trim();
-	const emailValue = document.getElementById("email").value.trim();
-
-	const roleSelect = document.getElementById("role");
-	const roleValue = roleSelect.options[roleSelect.selectedIndex].text;
-
 	const rowValues = [
-		eventValue,
-		nameValue,
-		emailValue,
-		roleValue
+		signupData.event,
+		signupData.name,
+		signupData.email,
+		signupData.role
 	];
 
 	//	Build the row and its tds
@@ -217,11 +232,16 @@ const displayData = () => {
 };
 
 /**
- * Initializes the event sign-up form and attaches event listeners.
+ * Initializes the event sign-up form, loads saved records from localStorage,
+ * and attaches event listeners.
  */
 const init = () => {
-	const signupRecords = [];
+	const signupRecords = loadSignupData();
 	hideAllErrors();
+
+	for (const record of signupRecords) {
+		displayData(record);
+	}
 
 	const form = document.getElementById("event-signup-form");
 	form.reset();
@@ -239,6 +259,8 @@ module.exports = {
 	validate,
 	createSignupData,
 	storeSignupData,
+	saveSignupData,
+	loadSignupData,
 	formHasErrors,
 	formFieldHasInput,
 	isValidEmail,
