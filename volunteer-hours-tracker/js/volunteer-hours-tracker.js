@@ -166,3 +166,14 @@ function deleteVolunteerHourRecord(index) {
 
     displayVolunteerRecords()
 }
+
+function calculateTotalVolunteerHours() {
+    let totalVolunteerHours = 0
+
+    volunteerHours.forEach(volunteer => {
+        totalVolunteerHours += volunteer.hoursVolunteered
+    })
+
+    return totalVolunteerHours
+}
+
