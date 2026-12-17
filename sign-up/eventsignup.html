@@ -21,11 +21,9 @@
     </nav>
 
     <main>
-        <h2>Event Sign-Up</h2>
+        <h2 id="form-heading">Sign Up for an Event</h2>
         <section class="form-section" aria-labelledby="form-heading">
             <form action="#" method="POST" id="event-signup-form" novalidate>
-                <h3 id="form-heading">Event Register</h3>
-
                 <label for="event">Event Name:</label>
                 <input type="text" id="event" name="event" placeholder="Event Name">
                 <span id="eventError" class="error-message" aria-live="polite"></span>
@@ -51,8 +49,8 @@
             </form>
         </section>
 
+        <h2 id="signups-heading">Sign-Up List</h2>
         <section class="signups-section" aria-labelledby="signups-heading">
-            <h3 id="signups-heading">Sign-Up List</h3>
             <table aria-label="Event Sign-Up Table" id="signup-table">
                 <thead>
                     <tr>
@@ -71,8 +69,8 @@
             <button id="clear-all-button" type="button" class="button-secondary">Clear All</button>
         </section>
 
+        <h2 id="summary-heading">Summary</h2>
         <section class="summary-section" aria-labelledby="summary-heading">
-            <h3 id="summary-heading">Summary</h3>
             <ul id="role-summary" aria-live="polite">
                 <li>Participants: <span id="participant-count">0</span></li>
                 <li>Volunteers: <span id="volunteer-count">0</span></li>

@@ -234,12 +234,7 @@ footer {
   }
 }
 
-/* Section headings and form spacing */
-h3 {
-  font-weight: 700;
-  margin-bottom: var(--space-3);
-}
-
+/* Form spacing */
 label {
   margin-top: var(--space-3);
   margin-bottom: var(--space-1);
@@ -254,8 +249,8 @@ label:first-of-type {
 }
 
 /* Sign-up table and summary sections */
-.signups-section, .summary-section {
-  margin-top: var(--space-4);
+#signups-heading, #summary-heading {
+  margin-top: var(--space-5);
 }
 
 .signups-section {
