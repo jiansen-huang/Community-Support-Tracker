@@ -24,19 +24,19 @@
         <form id="donation-form" method="POST" novalidate>
 
             <div class="form-field">
-                <label for="charity-name">Charity Name</label>
+                <label for="charity-name">Charity Name (required)</label>
                 <input type="text" id="charity-name" name="charityName">
                 <span class="error-message" id="charity-name-error"></span>
             </div>
 
             <div class="form-field">
-                <label for="donation-amount">Donation Amount ($)</label>
+                <label for="donation-amount">Donation Amount($) (required)</label>
                 <input type="number" id="donation-amount" name="donationAmount" step="0.01">
                 <span class="error-message" id="donation-amount-error"></span>
             </div>
 
             <div class="form-field">
-                <label for="donation-date">Date of Donation</label>
+                <label for="donation-date">Date of Donation (required)</label>
                 <input type="date" id="donation-date" name="donationDate">
                 <span class="error-message" id="donation-date-error"></span>
             </div>
@@ -48,6 +48,28 @@
 
             <button type="submit">Submit Donation</button>
         </form>
+
+        <section>
+            <h2>Donations</h2>
+            <p id="empty-message">No donations yet.</p>
+            <table id="donation-table">
+                <thead>
+                    <tr>
+                        <th>Charity Name</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Comment</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="donation-table-body"></tbody>
+            </table>
+        </section>
+
+        <section>
+            <h2>Summary</h2>
+            <p>Total Donated: <span id="total-amount">$0.00 (CAD)</span></p>
+        </section>
     </main>
 
     <footer>

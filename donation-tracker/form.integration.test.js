@@ -6,6 +6,7 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 
 beforeEach(() => {
     document.body.innerHTML = html;
+    localStorage.clear();
     donations.length = 0;
     initDonationForm();
 });

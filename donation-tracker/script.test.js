@@ -1,4 +1,4 @@
-const { validateDonation, createDonation} = require("./script");
+const { validateDonation, createDonation, calculateTotal} = require("./script");
 
 describe("validateDonation", () => {
     const today = "2026-12-10";
@@ -76,6 +76,7 @@ describe("createDonation", () => {
 
     test("returns the correct donation object for valid input", () => {
         expect(createDonation(formValues)).toEqual({
+            id: expect.any(String),
             charityName: "Red Cross",
             amount: 25.5,
             date: "2026-12-01",
@@ -102,3 +103,17 @@ describe("createDonation", () => {
         expect(result.comment).toBe("");
     });
 });
+
+describe("calculateTotal", () => {
+    test("returns 0 for an empty list", () => {
+        expect(calculateTotal([])).toBe(0);
+    });
+
+    test("adds up all donation amounts", () => {
+        expect(calculateTotal([{amount: 25}, {amount: 10.5}])).toBe(35.5);
+    });
+
+    test("avoids floating point errors", () => {
+        expect(calculateTotal([{amount: 0.1}, {amount: 0.2}])).toBe(0.3);
+    });
+})
