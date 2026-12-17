@@ -60,7 +60,8 @@ function createVolunteer(data) {
 let volunteerHours = []
 
 /**
- * Handles form submission, displays validation errors and store valid volunter hours data.
+ * Handles form submission, displays validation errors, saves valid volunteer records
+ * and updates the table and summary.
  * @param {Event} event - The form submission event.
  */
 function handleSubmit(event) {
@@ -98,18 +99,11 @@ function handleSubmit(event) {
     updateSummary();
 }
 
-const form = document.getElementById("volunteer-hours-form")
 
-if (form) {
-    form.addEventListener("submit", handleSubmit)
-    loadVolunteerHoursRecords()
-    displayVolunteerRecords()
-    updateSummary()
-}
-
-module.exports = {validateVolunteer, createVolunteer, handleSubmit}
-
-
+/**
+ * Displays all volunteer hours records in the table and creates a delete button
+ * for each record.
+ */
 function displayVolunteerRecords() {
     const tableBody = document.getElementById("volunteer-hours-table-records")
 
@@ -152,10 +146,16 @@ function displayVolunteerRecords() {
     })
 }
 
+/**
+ * Saves all volunteer hours records to localStorage.
+ */
 function saveVolunteerHoursRecords() {
     localStorage.setItem("volunteers", JSON.stringify(volunteerHours))
 }
 
+/**
+ * Loads saved volunteer hours records from localStorage.
+ */
 function loadVolunteerHoursRecords() {
     const savedRecords = localStorage.getItem("volunteers")
 
@@ -164,6 +164,10 @@ function loadVolunteerHoursRecords() {
     }
 }
 
+/**
+ * Deletes a volunteer hours record and updates localStorage, the table and the summary.
+ * @param {number} index - The index of the record to delete.
+ */
 function deleteVolunteerHourRecord(index) {
     volunteerHours.splice(index, 1)
 
@@ -174,6 +178,11 @@ function deleteVolunteerHourRecord(index) {
     updateSummary()
 }
 
+
+/**
+ * Calculates the total hours of all volunteer hours records.
+ * @returns {number} The total volunteer hours.
+ */
 function calculateTotalVolunteerHours() {
     let totalVolunteerHours = 0
 
@@ -184,8 +193,22 @@ function calculateTotalVolunteerHours() {
     return totalVolunteerHours
 }
 
+/**
+ * Updates the total volunteer hours displayed in the summary.
+ */
 function updateSummary() {
     const totalHours = calculateTotalVolunteerHours()
 
     document.getElementById("total-volunteer-hours").textContent = totalHours
 }
+
+const form = document.getElementById("volunteer-hours-form")
+
+if (form) {
+    form.addEventListener("submit", handleSubmit)
+    loadVolunteerHoursRecords()
+    displayVolunteerRecords()
+    updateSummary()
+}
+
+module.exports = {validateVolunteer, createVolunteer, handleSubmit}
