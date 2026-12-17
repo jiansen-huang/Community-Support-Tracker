@@ -232,6 +232,19 @@ function initDonationForm() {
     const form = document.getElementById("donation-form");
     if (form) {
         form.addEventListener("submit", handleSubmit);
+
+        // Clear a field's error as soon as the user edits that field
+        const fieldByInputId = {
+            "charity-name": "charityName",
+            "donation-amount": "amount",
+            "donation-date": "date",
+        }
+        form.addEventListener("input", (event) => {
+            const field = fieldByInputId[event.target.id];
+            if (field) {
+                document.getElementById(ERROR_IDS[field]).textContent = "";
+            }
+        });
     }
 
     const tbody = document.getElementById("donation-table-body");
