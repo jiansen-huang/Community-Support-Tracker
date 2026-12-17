@@ -88,7 +88,9 @@ function handleSubmit(event) {
         return
     }
 
-    volunteerHours.push(createVolunteer(data))
+    volunteerHours.push(createVolunteer(data));
+
+    displayVolunteerRecords();
 }
 
 const form = document.getElementById("volunteer-hours-form")
@@ -98,3 +100,35 @@ if (form) {
 }
 
 module.exports = {validateVolunteer, createVolunteer, handleSubmit}
+
+
+function displayVolunteerRecords() {
+    const tableBody = document.getElementById("volunteer-hours-table-records")
+
+    tableBody.innerHTML = ""
+
+    volunteerHours.forEach(volunteer => {
+        const row = document.createElement("tr")
+
+        const values = [
+            volunteer.charityName,
+            volunteer.hoursVolunteered,
+            volunteer.date,
+            volunteer.volunteerExperienceRating
+        ]
+
+        values.forEach(value => {
+            const cell = document.createElement("td")
+
+            cell.textContent = value;
+
+            row.appendChild(cell)
+
+        })
+
+        const actionCell = document.createElement("td");
+        row.appendChild(actionCell)
+
+        tableBody.appendChild(row)
+    })
+}
