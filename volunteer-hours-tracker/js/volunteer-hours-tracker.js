@@ -56,7 +56,7 @@ function createVolunteer(data) {
     }
 }
 
-let volunteerHours = {}
+let volunteerHours = []
 
 /**
  * Handles form submission, displays validation errors and store valid volunter hours data.
@@ -88,7 +88,7 @@ function handleSubmit(event) {
         return
     }
 
-    volunteerHours = createVolunteer(data)
+    volunteerHours.push(createVolunteer(data))
 }
 
 const form = document.getElementById("volunteer-hours-form")
