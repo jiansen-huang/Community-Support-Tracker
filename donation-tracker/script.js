@@ -187,6 +187,7 @@ if (typeof document != "undefined") {
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         donations,
+        STORAGE_KEY,
         validateDonation,
         createDonation,
         showErrors,
