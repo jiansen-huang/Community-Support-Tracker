@@ -234,15 +234,19 @@ footer {
   }
 }
 
-/* Form heading and spacing */
+/* Section headings and form spacing */
 h3 {
-  text-align: center;
+  font-weight: 700;
   margin-bottom: var(--space-3);
 }
 
 label {
-  margin-top: var(--space-1);
+  margin-top: var(--space-3);
   margin-bottom: var(--space-1);
+}
+
+label:first-of-type {
+  margin-top: 0;
 }
 
 #signup-button, #clearbutton {
@@ -254,15 +258,28 @@ label {
   margin-top: var(--space-4);
 }
 
+.signups-section {
+  overflow-x: auto;
+}
+
 #signup-table {
-  margin-top: var(--space-2);
+  margin-top: 0;
   border: 1px solid var(--color-divider);
+}
+
+#signup-table button {
+  padding: var(--space-1) var(--space-3);
+  min-height: 36px;
+}
+
+#clear-all-button {
+  margin-top: var(--space-3);
 }
 
 #role-summary {
   display: flex;
   gap: var(--space-3);
-  margin-top: var(--space-2);
+  margin-top: 0;
   list-style: none;
 }
 
@@ -278,22 +295,5 @@ label {
 #role-summary span {
   color: var(--color-primary);
   font-weight: 700;
-}
-
-h3 {
-  font-weight: 650;
-}
-
-.signups-section {
-  overflow-x: auto;
-}
-
-#signup-table button {
-  padding: var(--space-1) var(--space-3);
-  min-height: 36px;
-}
-
-#clear-all-button {
-  margin-top: var(--space-3);
 }
 
