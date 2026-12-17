@@ -29,9 +29,8 @@ const validate = (e, signupRecords = []) => {
 	storeSignupData(signupData, signupRecords);
 	saveSignupData(signupRecords);
 
+	renderTable(signupRecords);
 	summaryCounts(signupRecords);
-
-	displayData(signupData);
 	resetFields();
 
 	return true;
@@ -206,14 +205,17 @@ const resetFields = () => {
 
 /**
  * Creates table elements using DOM methods and adds a validated
- * sign-up record to the table.
+ * sign-up record with its row number and delete button to the table.
  *
  * @param {Object} signupData - The sign-up record object to render
+ * @param {number} rowNumber - The 1-based row number to display
+ * @param {Array<Object>} signupRecords - The array of sign-up records
  */
-const displayData = (signupData) => {
+const displayData = (signupData, rowNumber, signupRecords = []) => {
 	const tbody = document.getElementById("signup-table-body");
 
 	const rowValues = [
+		rowNumber,
 		signupData.event,
 		signupData.name,
 		signupData.email,
@@ -229,8 +231,61 @@ const displayData = (signupData) => {
 		newTr.appendChild(newTd);
 	}
 
+	//	Build the Delete button cell
+	const actionTd = document.createElement("td");
+	const deleteBtn = document.createElement("button");
+	deleteBtn.type = "button";
+	deleteBtn.textContent = "Delete";
+	deleteBtn.classList.add("button-secondary");
+	deleteBtn.addEventListener("click", () => {
+		deleteSignupRecord(rowNumber - 1, signupRecords);
+	});
+	actionTd.appendChild(deleteBtn);
+	newTr.appendChild(actionTd);
+
 	//	Append the new tr to the tbody
 	tbody.appendChild(newTr);
+};
+
+/**
+ * Clears and re-renders all sign-up rows in the table with sequential row numbers.
+ *
+ * @param {Array<Object>} signupRecords - The array of sign-up record objects
+ */
+const renderTable = (signupRecords) => {
+	const tbody = document.getElementById("signup-table-body");
+	while (tbody.firstChild) {
+		tbody.removeChild(tbody.firstChild);
+	}
+
+	for (let i = 0; i < signupRecords.length; i++) {
+		displayData(signupRecords[i], i + 1, signupRecords);
+	}
+};
+
+/**
+ * Deletes a single sign-up record by index and updates localStorage, table, and summary.
+ *
+ * @param {number} index - The index of the record to delete
+ * @param {Array<Object>} signupRecords - The array of sign-up record objects
+ */
+const deleteSignupRecord = (index, signupRecords) => {
+	signupRecords.splice(index, 1);
+	saveSignupData(signupRecords);
+	renderTable(signupRecords);
+	summaryCounts(signupRecords);
+};
+
+/**
+ * Clears all sign-up records from memory, localStorage, table, and summary.
+ *
+ * @param {Array<Object>} signupRecords - The array of sign-up record objects
+ */
+const clearAllSignups = (signupRecords) => {
+	signupRecords.length = 0;
+	localStorage.removeItem("eventSignups");
+	renderTable(signupRecords);
+	summaryCounts(signupRecords);
 };
 
 const summaryCounts = (signupRecords) => {
@@ -258,18 +313,16 @@ const summaryCounts = (signupRecords) => {
  */
 const init = () => {
 	const signupRecords = loadSignupData();
-	summaryCounts(signupRecords);
 	hideAllErrors();
-
-	for (const record of signupRecords) {
-		displayData(record);
-	}
+	renderTable(signupRecords);
+	summaryCounts(signupRecords);
 
 	const form = document.getElementById("event-signup-form");
 	form.reset();
 	form.addEventListener("submit", (e) => validate(e, signupRecords));
 
 	document.getElementById("clearbutton").addEventListener("click", resetFields);
+	document.getElementById("clear-all-button").addEventListener("click", () => clearAllSignups(signupRecords));
 };
 
 if (typeof window !== "undefined") {
@@ -291,6 +344,10 @@ module.exports = {
 	hideAllErrors,
 	resetFields,
 	displayData,
+	renderTable,
+	deleteSignupRecord,
+	clearAllSignups,
+	summaryCounts,
 	init
 };
 
