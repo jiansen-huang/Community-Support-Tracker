@@ -9,7 +9,7 @@ const sample = [
     {id: "2", charityName: "Food Bank", amount: 10.5, date: "2026-12-02", comment: "" },
 ]
 
-function row() {
+function rows() {
     return document.querySelectorAll("#donation-table-body tr");
 }
 
