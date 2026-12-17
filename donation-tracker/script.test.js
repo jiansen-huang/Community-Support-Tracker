@@ -1,4 +1,4 @@
-const { validateDonation, createDonation} = require("./script");
+const { validateDonation, createDonation, calculateTotal} = require("./script");
 
 describe("validateDonation", () => {
     const today = "2026-12-10";
@@ -76,6 +76,7 @@ describe("createDonation", () => {
 
     test("returns the correct donation object for valid input", () => {
         expect(createDonation(formValues)).toEqual({
+            id: expect.any(String),
             charityName: "Red Cross",
             amount: 25.5,
             date: "2026-12-01",
