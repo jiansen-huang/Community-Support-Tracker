@@ -96,6 +96,7 @@ function renderTable() {
     const hasRows = donations.length > 0;
     table.hidden = !hasRows;
     emptyMessage.hidden = hasRows;
+    renderSummary();
 }
 
 // Step 2: persistence
@@ -113,6 +114,18 @@ function loadDonations() {
     } catch (error) {
         // corrupted data: start with an empty list
     }
+}
+
+// Step 3: summary
+function calculateTotal(list) {
+    const total = list.reduce((sum, donation) => sum + donation.amount, 0);
+    return Math.round(total * 100) / 100; //avoids floating point precision error
+}
+
+function renderSummary() {
+    const totalElement = document.getElementById("total-amount");
+    if (!totalElement) return;
+    totalElement.textContent = `$${calculateTotal(donations).toFixed(2)} (CAD)`;
 }
 
 function handleSubmit(event) {
@@ -158,6 +171,8 @@ if (typeof module !== "undefined" && module.exports) {
         renderTable,
         saveDonations,
         loadDonations,
+        calculateTotal,
+        renderSummary,
         handleSubmit,
         initDonationForm,
     };
