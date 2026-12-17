@@ -51,3 +51,32 @@ describe("integration: table and localStorage", () => {
         expect(document.getElementById("total-amount").textContent).toBe("$35.50 (CAD)");
     });
 })
+
+describe("deleteDonation", () => {
+    beforeEach(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sample));
+        initDonationForm();
+    });
+
+    test("remove the record from localStorage and the table", () => {
+        deleteDonation("1");
+
+        expect(rows()).toHaveLength(1);
+        expect(rows()[0].textContent).toContain("Food Bank");
+        expect(saveDonations()).toHaveLength(1);
+        expect(saveDonations()[0].id).toBe("2");
+    });
+
+    test("updates the total amount", () => {
+        deleteDonation("1");
+
+        expect(document.getElementById("total-amount").textContent).toBe("$10.50 (CAD)");
+    });
+
+    test("clicking a Delete button deletes that row", () => {
+        document.querySelector("#donation-table-body button").click();
+
+        expect(rows()).toHaveLength(1);
+        expect(saveDonations()).toHaveLength(1);
+    });
+});
