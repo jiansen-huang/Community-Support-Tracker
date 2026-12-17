@@ -140,7 +140,9 @@ function displayVolunteerRecords() {
         deleteButton.textContent = "Delete"
         deleteButton.type = "button"
 
-        deleteButton.addEventListener("click", deleteVolunteerHourRecord(index))
+        deleteButton.addEventListener("click", () => {
+            deleteVolunteerHourRecord(index)
+        })
 
         actionCell.appendChild(deleteButton)
 
