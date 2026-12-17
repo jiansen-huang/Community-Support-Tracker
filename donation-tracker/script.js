@@ -98,6 +98,23 @@ function renderTable() {
     emptyMessage.hidden = hasRows;
 }
 
+// Step 2: persistence
+function saveDonations() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(donations));
+}
+
+function loadDonations() {
+    donations.length = 0;
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    try {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) donations.push(...parsed);
+    } catch (error) {
+        // corrupted data: start with an empty list
+    }
+}
+
 function handleSubmit(event) {
     event.preventDefault();
 
@@ -117,23 +134,8 @@ function handleSubmit(event) {
 
     donations.push(createDonation(formValues));
     saveDonations();
+    renderTable();
     event.target.reset();
-}
-
-function saveDonations() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(donations));
-}
-
-function loadDonations() {
-    donations.length = 0;
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (!saved) return;
-    try {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) donations.push(...parsed);
-    } catch (error) {
-        // corrupted data: start with an empty list
-    }
 }
 
 function initDonationForm() {
@@ -153,6 +155,9 @@ if (typeof module !== "undefined" && module.exports) {
         validateDonation,
         createDonation,
         showErrors,
+        renderTable,
+        saveDonations,
+        loadDonations,
         handleSubmit,
         initDonationForm,
     };
