@@ -116,6 +116,20 @@ function loadDonations() {
     }
 }
 
+function deleteDonation(id) {
+    const index = donations.findIndex((donation) => donation.id === id);
+    if (index === -1) return;
+    donations.splice(index, 1);
+    saveDonations();
+    renderTable();
+}
+
+function handleTableClick(event) {
+    const button = event.target.closest("button[data-id]");
+    if (!button) return;
+    deleteDonation(button.dataset.id);
+}
+
 // Step 3: summary
 function calculateTotal(list) {
     const total = list.reduce((sum, donation) => sum + donation.amount, 0);
@@ -156,6 +170,14 @@ function initDonationForm() {
     if (form) {
         form.addEventListener("submit", handleSubmit);
     }
+
+    const tbody = document.getElementById("donation-table-body");
+    if (tbody) {
+        tbody.addEventListener("click", handleTableClick);
+    }
+
+    loadDonations();
+    renderTable();
 }
 
 if (typeof document != "undefined") {
@@ -171,6 +193,8 @@ if (typeof module !== "undefined" && module.exports) {
         renderTable,
         saveDonations,
         loadDonations,
+        deleteDonation,
+        handleTableClick,
         calculateTotal,
         renderSummary,
         handleSubmit,
