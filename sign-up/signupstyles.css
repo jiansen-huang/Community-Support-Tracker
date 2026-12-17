@@ -284,4 +284,7 @@ h3 {
   font-weight: 650;
 }
 
+.signups-section {
+  overflow-x: auto;
+}
 
