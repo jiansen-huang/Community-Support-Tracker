@@ -13,10 +13,11 @@ function rows() {
     return document.querySelectorAll("#donation-table-body tr");
 }
 
-function saveDonations() {
+function getSavedDonations() {
     return JSON.parse(localStorage.getItem(STORAGE_KEY));
 }
 
+// Load the real page markup and start each test with empty data
 beforeEach(() => {
     document.body.innerHTML = html;
     localStorage.clear();
@@ -37,7 +38,7 @@ describe("integration: table and localStorage", () => {
 
         expect(rows()).toHaveLength(1);
         expect(rows()[0].textContent).toContain("Red Cross");
-        expect(saveDonations()).toHaveLength(1);
+        expect(getSavedDonations()).toHaveLength(1);
     });
 
     test("data saved in localStorage is loaded and displayed on page open", () => {
@@ -63,8 +64,8 @@ describe("deleteDonation", () => {
 
         expect(rows()).toHaveLength(1);
         expect(rows()[0].textContent).toContain("Food Bank");
-        expect(saveDonations()).toHaveLength(1);
-        expect(saveDonations()[0].id).toBe("2");
+        expect(getSavedDonations()).toHaveLength(1);
+        expect(getSavedDonations()[0].id).toBe("2");
     });
 
     test("updates the total amount", () => {
@@ -77,6 +78,6 @@ describe("deleteDonation", () => {
         document.querySelector("#donation-table-body button").click();
 
         expect(rows()).toHaveLength(1);
-        expect(saveDonations()).toHaveLength(1);
+        expect(getSavedDonations()).toHaveLength(1);
     });
 });
