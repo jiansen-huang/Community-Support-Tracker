@@ -28,6 +28,8 @@ const validate = (e, signupRecords = []) => {
 	storeSignupData(signupData, signupRecords);
 	saveSignupData(signupRecords);
 
+	summaryCounts(signupRecords);
+
 	displayData(signupData);
 	resetFields();
 
@@ -230,12 +232,32 @@ const displayData = (signupData) => {
 	tbody.appendChild(newTr);
 };
 
+const summaryCounts = (signupRecords) => {
+	const roleCounts = {
+		Participant: 0,
+		Volunteer: 0,
+		total: signupRecords.length
+	};
+	for (const record of signupRecords) {
+		if (record.role === "Participant") {
+			roleCounts.Participant++;
+		} else if (record.role === "Volunteer") {
+			roleCounts.Volunteer++;
+		}
+	}
+	document.getElementById("participant-count").textContent = roleCounts.Participant;
+	document.getElementById("volunteer-count").textContent = roleCounts.Volunteer;
+	document.getElementById("total-signups").textContent = roleCounts.total;
+	return roleCounts;
+};
+
 /**
  * Initializes the event sign-up form, loads saved records from localStorage,
  * and attaches event listeners.
  */
 const init = () => {
 	const signupRecords = loadSignupData();
+	summaryCounts(signupRecords);
 	hideAllErrors();
 
 	for (const record of signupRecords) {
