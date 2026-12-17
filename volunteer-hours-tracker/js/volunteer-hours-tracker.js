@@ -4,6 +4,7 @@
     Dec 10, 2026
 */
 
+
 /**
  * Validates the volunteer form data.
  * @param {Object} data - The volunteer data.
@@ -56,10 +57,11 @@ function createVolunteer(data) {
     }
 }
 
-let volunteerHours = {}
+let volunteerHours = []
 
 /**
- * Handles form submission, displays validation errors and store valid volunter hours data.
+ * Handles form submission, displays validation errors, saves valid volunteer records
+ * and updates the table and summary.
  * @param {Event} event - The form submission event.
  */
 function handleSubmit(event) {
@@ -88,13 +90,125 @@ function handleSubmit(event) {
         return
     }
 
-    volunteerHours = createVolunteer(data)
+    volunteerHours.push(createVolunteer(data));
+
+    saveVolunteerHoursRecords();
+
+    displayVolunteerRecords();
+
+    updateSummary();
+}
+
+
+/**
+ * Displays all volunteer hours records in the table and creates a delete button
+ * for each record.
+ */
+function displayVolunteerRecords() {
+    const tableBody = document.getElementById("volunteer-hours-table-records")
+
+    tableBody.innerHTML = ""
+
+    volunteerHours.forEach((volunteer, index) => {
+        const row = document.createElement("tr")
+
+        const values = [
+            volunteer.charityName,
+            volunteer.hoursVolunteered,
+            volunteer.date,
+            volunteer.volunteerExperienceRating
+        ]
+
+        values.forEach(value => {
+            const cell = document.createElement("td")
+
+            cell.textContent = value;
+
+            row.appendChild(cell)
+
+        })
+
+        const actionCell = document.createElement("td");
+
+        const deleteButton = document.createElement("button")
+        deleteButton.textContent = "Delete"
+        deleteButton.type = "button"
+
+        deleteButton.addEventListener("click", () => {
+            deleteVolunteerHourRecord(index)
+        })
+
+        actionCell.appendChild(deleteButton)
+
+        row.appendChild(actionCell)
+
+        tableBody.appendChild(row)
+    })
+}
+
+/**
+ * Saves all volunteer hours records to localStorage.
+ */
+function saveVolunteerHoursRecords() {
+    localStorage.setItem("volunteers", JSON.stringify(volunteerHours))
+}
+
+/**
+ * Loads saved volunteer hours records from localStorage.
+ */
+function loadVolunteerHoursRecords() {
+    const savedRecords = localStorage.getItem("volunteers")
+
+    if (savedRecords) {
+        volunteerHours = JSON.parse(savedRecords)
+    }
+}
+
+/**
+ * Deletes a volunteer hours record and updates localStorage, the table and the summary.
+ * @param {number} index - The index of the record to delete.
+ */
+function deleteVolunteerHourRecord(index) {
+    volunteerHours.splice(index, 1)
+
+    saveVolunteerHoursRecords()
+
+    displayVolunteerRecords()
+
+    updateSummary()
+}
+
+
+/**
+ * Calculates the total hours of all volunteer hours records.
+ * @returns {number} The total volunteer hours.
+ */
+function calculateTotalVolunteerHours() {
+    let totalVolunteerHours = 0
+
+    volunteerHours.forEach(volunteer => {
+        totalVolunteerHours += volunteer.hoursVolunteered
+    })
+
+    return totalVolunteerHours
+}
+
+/**
+ * Updates the total volunteer hours displayed in the summary.
+ */
+function updateSummary() {
+    const totalHours = calculateTotalVolunteerHours()
+
+    document.getElementById("total-volunteer-hours").textContent = totalHours
 }
 
 const form = document.getElementById("volunteer-hours-form")
 
 if (form) {
     form.addEventListener("submit", handleSubmit)
+    loadVolunteerHoursRecords()
+    displayVolunteerRecords()
+    updateSummary()
 }
 
-module.exports = {validateVolunteer, createVolunteer, handleSubmit}
+module.exports = {validateVolunteer, createVolunteer, handleSubmit, calculateTotalVolunteerHours, deleteVolunteerHourRecord, loadVolunteerHoursRecords}

@@ -6,7 +6,14 @@
  */
 
 
-const { validateVolunteer, createVolunteer } = require("./volunteer-hours-tracker")
+const {
+    validateVolunteer,
+    createVolunteer,
+    handleSubmit,
+    calculateTotalVolunteerHours,
+    deleteVolunteerHourRecord,
+    loadVolunteerHoursRecords
+} = require("./volunteer-hours-tracker")
 
 // Unit tests for input validation
 describe("validateVolunteer", () => {
@@ -110,5 +117,121 @@ describe("createVolunteer", () => {
             date: "2026-10-3",
             volunteerExperienceRating: 4
         })
+    })
+})
+
+// Unit test for calculating total volunteer hours
+describe("calculateTotalVolunteerHours", () => {
+    test("Calculates the total volunteer hours", () => {
+        const hoursRecord = [
+            {hoursVolunteered: 3},
+            {hoursVolunteered: 1},
+            {hoursVolunteered: 4},
+            {hoursVolunteered: 2}
+        ]
+
+        localStorage.setItem("volunteers", JSON.stringify(hoursRecord))
+
+        loadVolunteerHoursRecords()
+
+        expect(calculateTotalVolunteerHours()).toBe(10)
+    })
+
+    test("Returns zero when there are no volunteer hours records", () => {
+        const hoursRecord = []
+
+        localStorage.setItem("volunteers", JSON.stringify(hoursRecord))
+
+        loadVolunteerHoursRecords()
+
+        expect(calculateTotalVolunteerHours()).toBe(0)
+    })
+})
+
+// Unit test for deleting volunteer hours records
+describe("deleteVolunteerHourRecords", () => {
+
+    beforeEach(() => {
+        const tableBody = document.createElement("tbody")
+        tableBody.id = "volunteer-hours-table-records"
+
+        const summary = document.createElement("span")
+        summary.id = "total-volunteer-hours"
+
+        document.body.replaceChildren(tableBody, summary)
+    })
+
+    test("Updates localStorage after deleting a record", () => {
+        const records = [
+            {charityName: "a",
+            hoursVolunteered: 4,
+            date: "2026-10-3",
+            volunteerExperienceRating: 4},
+            {charityName: "b",
+            hoursVolunteered: 3,
+            date: "2026-10-4",
+            volunteerExperienceRating: 3}
+        ]
+
+        localStorage.setItem("volunteers", JSON.stringify(records))
+
+        loadVolunteerHoursRecords()
+
+        deleteVolunteerHourRecord(0)
+
+        expect(JSON.parse(localStorage.getItem("volunteers"))).toEqual([{
+            charityName: "b",
+            hoursVolunteered: 3,
+            date: "2026-10-4",
+            volunteerExperienceRating: 3}])
+    })
+
+    test("Updates the table after deleting a record", () => {
+
+        const records = [
+            {charityName: "a",
+            hoursVolunteered: 4,
+            date: "2026-10-3",
+            volunteerExperienceRating: 4},
+            {charityName: "b",
+            hoursVolunteered: 3,
+            date: "2026-10-4",
+            volunteerExperienceRating: 3}
+        ]
+
+        localStorage.setItem("volunteers", JSON.stringify(records))
+
+        loadVolunteerHoursRecords()
+
+        deleteVolunteerHourRecord(0)
+
+        const tableBody = document.getElementById("volunteer-hours-table-records")
+
+        expect(tableBody.rows.length).toBe(1)
+
+        expect(tableBody.rows[0].cells[0].textContent).toBe("b")
+    })
+
+    test("Updates total volunteer hours after deleting a record", () => {
+        const records = [
+            {charityName: "a",
+            hoursVolunteered: 4,
+            date: "2026-10-3",
+            volunteerExperienceRating: 4},
+            {charityName: "b",
+            hoursVolunteered: 3,
+            date: "2026-10-4",
+            volunteerExperienceRating: 3}
+        ]
+
+        localStorage.setItem("volunteers", JSON.stringify(records))
+
+        loadVolunteerHoursRecords()
+
+        deleteVolunteerHourRecord(0)
+
+        const summary = document.getElementById("total-volunteer-hours")
+
+        expect(summary.textContent).toBe("3")
     })
 })
