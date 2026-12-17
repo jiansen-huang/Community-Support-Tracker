@@ -276,15 +276,18 @@ const deleteSignupRecord = (index, signupRecords) => {
 };
 
 /**
- * Clears all sign-up records from memory, localStorage, table, and summary.
+ * Prompts for confirmation and clears all sign-up records from memory,
+ * localStorage, table, and summary.
  *
  * @param {Array<Object>} signupRecords - The array of sign-up record objects
  */
 const clearAllSignups = (signupRecords) => {
-	signupRecords.length = 0;
-	localStorage.removeItem("signupRecords");
-	renderTable(signupRecords);
-	summaryCounts(signupRecords);
+	if (signupRecords.length > 0 && confirm("Are you sure you want to clear all sign-up records?")) {
+		signupRecords.length = 0;
+		localStorage.removeItem("signupRecords");
+		renderTable(signupRecords);
+		summaryCounts(signupRecords);
+	}
 };
 
 const summaryCounts = (signupRecords) => {
