@@ -111,7 +111,9 @@ main {
 }
 
 /* 5. Forms (the card style) */
-form {
+.signups-section,
+.summary-section,
+.form-section {
   background: var(--color-surface);
   border: 1px solid var(--color-divider);
   border-radius: var(--radius);
@@ -223,15 +225,70 @@ footer {
   }
 
   button { width: 100%; }
+
+  #signup-table button { width: auto; }
+
+  #role-summary {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
 }
 
-/* label spacing for checkboxes and radio buttons */
+/* Form spacing */
 label {
-    margin-top: var(--space-1);
-    margin-bottom: var(--space-1);
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-1);
 }
 
-/* Signup Button */
+label:first-of-type {
+  margin-top: 0;
+}
+
 #signup-button, #clearbutton {
   margin-top: var(--space-3);
 }
+
+/* Sign-up table and summary sections */
+#signups-heading, #summary-heading {
+  margin-top: var(--space-5);
+}
+
+.signups-section {
+  overflow-x: auto;
+}
+
+#signup-table {
+  margin-top: 0;
+  border: 1px solid var(--color-divider);
+}
+
+#signup-table button {
+  padding: var(--space-1) var(--space-3);
+  min-height: 36px;
+}
+
+#clear-all-button {
+  margin-top: var(--space-3);
+}
+
+#role-summary {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: 0;
+  list-style: none;
+}
+
+#role-summary li {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-soft);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+
+#role-summary span {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+

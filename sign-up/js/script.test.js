@@ -10,12 +10,19 @@ const {
     validate,
     createSignupData,
     storeSignupData,
+    saveSignupData,
+    loadSignupData,
     formHasErrors,
     formFieldHasInput,
     isValidEmail,
     isSelected,
     hideAllErrors,
     resetFields,
+    displayData,
+    renderTable,
+    deleteSignupRecord,
+    clearAllSignups,
+    summaryCounts,
     init
 } = require("./eventsignup");
 
@@ -27,8 +34,9 @@ const html = fs.readFileSync(path.resolve(__dirname, "../eventsignup.html"), "ut
 
 // Executes before each test in the module
 beforeEach(() => {
-    // Mount the HTML content to the virtual DOM
+    // Mount the HTML content to the virtual DOM and clear localStorage
     document.documentElement.innerHTML = html.toString();
+    localStorage.clear();
 });
 
 /**
@@ -95,7 +103,7 @@ describe("isValidEmail", () => {
 describe("isSelected", () => {
     test("returns true when a non-default role is selected", () => {
         const roleSelect = document.getElementById("role");
-        roleSelect.value = "volunteer";
+        roleSelect.value = "Volunteer";
 
         expect(isSelected(roleSelect)).toBe(true);
     });
@@ -121,7 +129,7 @@ describe("formHasErrors", () => {
         document.getElementById("event").value = "Tree Planting Day";
         document.getElementById("name").value = "Ray Hong";
         document.getElementById("email").value = "rayhong1113@rrc.ca";
-        document.getElementById("role").value = "participant";
+        document.getElementById("role").value = "Participant";
 
         // Act & Assert
         expect(formHasErrors()).toBe(false);
@@ -147,7 +155,7 @@ describe("formHasErrors", () => {
         document.getElementById("event").value = "Charity Run";
         document.getElementById("name").value = "Ray Hong";
         document.getElementById("email").value = "not-an-email";
-        document.getElementById("role").value = "volunteer";
+        document.getElementById("role").value = "Volunteer";
 
         // Act
         const hasErrors = formHasErrors();
@@ -184,7 +192,7 @@ describe("storeSignupData", () => {
             event: "Tech Thursday",
             name: "Ray Hong",
             email: "rayhong1113@rrc.ca",
-            role: "volunteer"
+            role: "Volunteer"
         };
 
         storeSignupData(record, records);
@@ -205,7 +213,7 @@ describe("createSignupData and validate", () => {
         document.getElementById("event").value = "  Tech Thursday  ";
         document.getElementById("name").value = "  Ray Hong  ";
         document.getElementById("email").value = "  rayhong1113@rrc.ca  ";
-        document.getElementById("role").value = "volunteer";
+        document.getElementById("role").value = "Volunteer";
 
         // Act
         const signupData = createSignupData();
@@ -215,7 +223,7 @@ describe("createSignupData and validate", () => {
             event: "Tech Thursday",
             name: "Ray Hong",
             email: "rayhong1113@rrc.ca",
-            role: "volunteer"
+            role: "Volunteer"
         });
     });
 
@@ -236,7 +244,7 @@ describe("createSignupData and validate", () => {
         document.getElementById("event").value = "Sprint to Innovation";
         document.getElementById("name").value = "Ray Hong";
         document.getElementById("email").value = "rayhong1113@rrc.ca";
-        document.getElementById("role").value = "volunteer";
+        document.getElementById("role").value = "Volunteer";
         const mockEvent = { preventDefault: jest.fn() };
         const records = [];
 
@@ -251,7 +259,7 @@ describe("createSignupData and validate", () => {
                 event: "Sprint to Innovation",
                 name: "Ray Hong",
                 email: "rayhong1113@rrc.ca",
-                role: "volunteer"
+                role: "Volunteer"
             }
         ]);
         expect(document.getElementById("event").value).toBe("");
@@ -311,5 +319,177 @@ describe("init", () => {
 
         // Assert Clear button triggered resetFields
         expect(document.getElementById("event").value).toBe("");
+    });
+});
+
+/**
+ * saveSignupData() & loadSignupData()
+ * --- 1. loadSignupData returns empty array when localStorage is empty
+ * --- 2. saveSignupData persists records and loadSignupData restores them
+ */
+describe("saveSignupData and loadSignupData", () => {
+    test("loadSignupData returns empty array when nothing is saved", () => {
+        // Act & Assert
+        expect(loadSignupData()).toEqual([]);
+    });
+
+    test("saveSignupData saves records to localStorage and loadSignupData loads them back", () => {
+        // Arrange
+        const records = [
+            {
+                event: "Tech Thursday",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Volunteer"
+            }
+        ];
+
+        // Act
+        saveSignupData(records);
+
+        // Assert
+        expect(loadSignupData()).toEqual(records);
+    });
+});
+
+/**
+ * renderTable() & displayData()
+ * --- 1. renders rows with sequential row numbers and delete buttons
+ */
+describe("renderTable and displayData", () => {
+    test("renders all records into the table with row numbers", () => {
+        // Arrange
+        const records = [
+            {
+                event: "Tech Thursday",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Volunteer"
+            },
+            {
+                event: "Sprint to Innovation",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Participant"
+            }
+        ];
+
+        // Act
+        renderTable(records);
+
+        // Assert
+        const rows = document.querySelectorAll("#signup-table-body tr");
+        expect(rows.length).toBe(2);
+        expect(rows[0].cells[0].textContent).toBe("1");
+        expect(rows[0].cells[1].textContent).toBe("Tech Thursday");
+        expect(rows[1].cells[0].textContent).toBe("2");
+        expect(rows[1].cells[4].textContent).toBe("Participant");
+    });
+});
+
+/**
+ * summaryCounts()
+ * --- 1. counts Participants, Volunteers, and total sign-ups and updates DOM
+ */
+describe("summaryCounts", () => {
+    test("counts sign-ups by role and updates summary numbers", () => {
+        // Arrange
+        const records = [
+            {
+                event: "Tech Thursday",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Volunteer"
+            },
+            {
+                event: "Sprint to Innovation",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Participant"
+            },
+            {
+                event: "Charity Run",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Volunteer"
+            }
+        ];
+
+        // Act
+        const counts = summaryCounts(records);
+
+        // Assert
+        expect(counts).toEqual({
+            Participant: 1,
+            Volunteer: 2,
+            total: 3
+        });
+        expect(document.getElementById("participant-count").textContent).toBe("1");
+        expect(document.getElementById("volunteer-count").textContent).toBe("2");
+        expect(document.getElementById("total-signups").textContent).toBe("3");
+    });
+});
+
+/**
+ * deleteSignupRecord() & clearAllSignups()
+ * --- 1. clicking Delete removes one record, updates localStorage, re-numbers rows, and updates summary
+ * --- 2. clearAllSignups removes all records, clears localStorage, empties table, and resets summary
+ */
+describe("deleteSignupRecord and clearAllSignups", () => {
+    test("deletes one row and updates table numbers, localStorage, and summary", () => {
+        // Arrange
+        const records = [
+            {
+                event: "Tech Thursday",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Volunteer"
+            },
+            {
+                event: "Sprint to Innovation",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Participant"
+            }
+        ];
+        renderTable(records);
+
+        // Act
+        document.querySelector("#signup-table-body tr button").click();
+
+        // Assert
+        const rows = document.querySelectorAll("#signup-table-body tr");
+        expect(records.length).toBe(1);
+        expect(rows.length).toBe(1);
+        expect(rows[0].cells[0].textContent).toBe("1");
+        expect(rows[0].cells[1].textContent).toBe("Sprint to Innovation");
+        expect(loadSignupData()).toEqual(records);
+        expect(document.getElementById("total-signups").textContent).toBe("1");
+    });
+
+    test("clearAllSignups clears all records, localStorage, table, and summary when confirmed", () => {
+        // Arrange
+        window.confirm = jest.fn(() => true);
+        const records = [
+            {
+                event: "Tech Thursday",
+                name: "Ray Hong",
+                email: "rayhong1113@rrc.ca",
+                role: "Volunteer"
+            }
+        ];
+        saveSignupData(records);
+        renderTable(records);
+        summaryCounts(records);
+
+        // Act
+        clearAllSignups(records);
+
+        // Assert
+        expect(window.confirm).toHaveBeenCalled();
+        expect(records.length).toBe(0);
+        expect(loadSignupData()).toEqual([]);
+        expect(document.querySelectorAll("#signup-table-body tr").length).toBe(0);
+        expect(document.getElementById("total-signups").textContent).toBe("0");
     });
 });

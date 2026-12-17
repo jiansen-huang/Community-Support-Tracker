@@ -23,13 +23,35 @@ const validate = (e, signupRecords = []) => {
 		return false;
 	}
 
-	//	Create and store validated form values in temporary storage
+	//	Create and store validated form values in temporary storage and localStorage
 	const signupData = createSignupData();
 	storeSignupData(signupData, signupRecords);
+	saveSignupData(signupRecords);
 
+	renderTable(signupRecords);
+	summaryCounts(signupRecords);
 	resetFields();
 
 	return true;
+};
+
+/**
+ * Saves the sign-up records array to localStorage as JSON.
+ *
+ * @param {Array<Object>} signupRecords - The array of sign-up record objects to persist
+ */
+const saveSignupData = (signupRecords) => {
+	localStorage.setItem("signupRecords", JSON.stringify(signupRecords));
+};
+
+/**
+ * Loads saved sign-up records from localStorage.
+ *
+ * @return {Array<Object>} The parsed array of saved sign-up records, or an empty array
+ */
+const loadSignupData = () => {
+	const savedData = localStorage.getItem("signupRecords");
+	return savedData ? JSON.parse(savedData) : [];
 };
 
 /**
@@ -181,17 +203,128 @@ const resetFields = () => {
 };
 
 /**
- * Initializes the event sign-up form and attaches event listeners.
+ * Creates table elements using DOM methods and adds a validated
+ * sign-up record with its row number and delete button to the table.
+ *
+ * @param {Object} signupData - The sign-up record object to render
+ * @param {number} rowNumber - The 1-based row number to display
+ * @param {Array<Object>} signupRecords - The array of sign-up records
+ */
+const displayData = (signupData, rowNumber, signupRecords = []) => {
+	const tbody = document.getElementById("signup-table-body");
+
+	const rowValues = [
+		rowNumber,
+		signupData.event,
+		signupData.name,
+		signupData.email,
+		signupData.role
+	];
+
+	//	Build the row and its tds
+	const newTr = document.createElement("tr");
+
+	for (const value of rowValues) {
+		const newTd = document.createElement("td");
+		newTd.textContent = value;
+		newTr.appendChild(newTd);
+	}
+
+	//	Build the Delete button cell
+	const actionTd = document.createElement("td");
+	const deleteBtn = document.createElement("button");
+	deleteBtn.type = "button";
+	deleteBtn.textContent = "Delete";
+	deleteBtn.classList.add("button-secondary");
+	deleteBtn.addEventListener("click", () => {
+		deleteSignupRecord(rowNumber - 1, signupRecords);
+	});
+	actionTd.appendChild(deleteBtn);
+	newTr.appendChild(actionTd);
+
+	//	Append the new tr to the tbody
+	tbody.appendChild(newTr);
+};
+
+/**
+ * Clears and re-renders all sign-up rows in the table with sequential row numbers.
+ *
+ * @param {Array<Object>} signupRecords - The array of sign-up record objects
+ */
+const renderTable = (signupRecords) => {
+	const tbody = document.getElementById("signup-table-body");
+	while (tbody.firstChild) {
+		tbody.removeChild(tbody.firstChild);
+	}
+
+	for (let i = 0; i < signupRecords.length; i++) {
+		displayData(signupRecords[i], i + 1, signupRecords);
+	}
+};
+
+/**
+ * Deletes a single sign-up record by index and updates localStorage, table, and summary.
+ *
+ * @param {number} index - The index of the record to delete
+ * @param {Array<Object>} signupRecords - The array of sign-up record objects
+ */
+const deleteSignupRecord = (index, signupRecords) => {
+	signupRecords.splice(index, 1);
+	saveSignupData(signupRecords);
+	renderTable(signupRecords);
+	summaryCounts(signupRecords);
+};
+
+/**
+ * Prompts for confirmation and clears all sign-up records from memory,
+ * localStorage, table, and summary.
+ *
+ * @param {Array<Object>} signupRecords - The array of sign-up record objects
+ */
+const clearAllSignups = (signupRecords) => {
+	if (signupRecords.length > 0 && confirm("Are you sure you want to clear all sign-up records?")) {
+		signupRecords.length = 0;
+		localStorage.removeItem("signupRecords");
+		renderTable(signupRecords);
+		summaryCounts(signupRecords);
+	}
+};
+
+const summaryCounts = (signupRecords) => {
+	const roleCounts = {
+		Participant: 0,
+		Volunteer: 0,
+		total: signupRecords.length
+	};
+	for (const record of signupRecords) {
+		if (record.role === "Participant") {
+			roleCounts.Participant++;
+		} else if (record.role === "Volunteer") {
+			roleCounts.Volunteer++;
+		}
+	}
+	document.getElementById("participant-count").textContent = roleCounts.Participant;
+	document.getElementById("volunteer-count").textContent = roleCounts.Volunteer;
+	document.getElementById("total-signups").textContent = roleCounts.total;
+	return roleCounts;
+};
+
+/**
+ * Initializes the event sign-up form, loads saved records from localStorage,
+ * and attaches event listeners.
  */
 const init = () => {
-	const signupRecords = [];
+	const signupRecords = loadSignupData();
 	hideAllErrors();
+	renderTable(signupRecords);
+	summaryCounts(signupRecords);
 
 	const form = document.getElementById("event-signup-form");
 	form.reset();
 	form.addEventListener("submit", (e) => validate(e, signupRecords));
 
 	document.getElementById("clearbutton").addEventListener("click", resetFields);
+	document.getElementById("clear-all-button").addEventListener("click", () => clearAllSignups(signupRecords));
 };
 
 if (typeof window !== "undefined") {
@@ -203,6 +336,8 @@ module.exports = {
 	validate,
 	createSignupData,
 	storeSignupData,
+	saveSignupData,
+	loadSignupData,
 	formHasErrors,
 	formFieldHasInput,
 	isValidEmail,
@@ -210,5 +345,10 @@ module.exports = {
 	isSelected,
 	hideAllErrors,
 	resetFields,
+	displayData,
+	renderTable,
+	deleteSignupRecord,
+	clearAllSignups,
+	summaryCounts,
 	init
 };
