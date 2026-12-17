@@ -1,3 +1,13 @@
 .error-message:empty {
     display: none;
 }
+
+#volunteer-records,
+#volunteer-summary {
+    margin-top: var(--space-5);
+}
+
+#volunteer-records:not(:has(tbody tr)),
+#volunteer-records:not(:has(tbody tr)) + #volunteer-summary {
+    display: none;
+}
