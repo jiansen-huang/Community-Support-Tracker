@@ -288,3 +288,12 @@ h3 {
   overflow-x: auto;
 }
 
+#signup-table button {
+  padding: var(--space-1) var(--space-3);
+  min-height: 36px;
+}
+
+#clear-all-button {
+  margin-top: var(--space-3);
+}
+
