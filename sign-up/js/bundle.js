@@ -42,7 +42,7 @@ const validate = (e, signupRecords = []) => {
  * @param {Array<Object>} signupRecords - The array of sign-up record objects to persist
  */
 const saveSignupData = (signupRecords) => {
-	localStorage.setItem("eventSignups", JSON.stringify(signupRecords));
+	localStorage.setItem("signupRecords", JSON.stringify(signupRecords));
 };
 
 /**
@@ -51,7 +51,7 @@ const saveSignupData = (signupRecords) => {
  * @return {Array<Object>} The parsed array of saved sign-up records, or an empty array
  */
 const loadSignupData = () => {
-	const savedData = localStorage.getItem("eventSignups");
+	const savedData = localStorage.getItem("signupRecords");
 	return savedData ? JSON.parse(savedData) : [];
 };
 
@@ -283,7 +283,7 @@ const deleteSignupRecord = (index, signupRecords) => {
  */
 const clearAllSignups = (signupRecords) => {
 	signupRecords.length = 0;
-	localStorage.removeItem("eventSignups");
+	localStorage.removeItem("signupRecords");
 	renderTable(signupRecords);
 	summaryCounts(signupRecords);
 };
